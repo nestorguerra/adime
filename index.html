@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ADIME × Néstor Guerra — Evento 3 Junio 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --white: #FFFFFF;
+    --bg: #F7F7F5;
+    --border: #E5E5E0;
+    --muted: #6B6B65;
+    --dark: #111110;
+    --medium: #2A2A28;
+    --gold: #B8860B;
+    --gold-lt: #D4A017;
+    --gold-bg: #FDF8EC;
+    --blue: #1E5FAD;
+    --red: #C0392B;
+    --green: #1A7F4B;
+    --purple: #7B3F9E;
+    --orange: #D35400;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: #D8D8D4;
+    height: 100vh; width: 100vw;
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden;
+  }
+  .wrapper {
+    width: 1020px; height: 630px;
+    position: relative;
+    box-shadow: 0 24px 64px rgba(0,0,0,0.22), 0 4px 16px rgba(0,0,0,0.1);
+    border-radius: 8px; overflow: hidden;
+  }
+  .slide {
+    position: absolute; top:0; left:0;
+    width:100%; height:100%;
+    background: var(--white);
+    opacity:0; pointer-events:none;
+    transition: opacity 0.4s ease;
+    display: flex; flex-direction: column;
+  }
+  .slide.active { opacity:1; pointer-events:all; }
+
+  .top-bar {
+    height: 5px; flex-shrink: 0;
+    background: linear-gradient(90deg, var(--gold), var(--gold-lt), #E8C96A);
+  }
+  .body {
+    flex:1; padding: 36px 50px;
+    overflow: hidden; display: flex; flex-direction: column;
+  }
+  .hd { display:flex; align-items:center; gap:12px; margin-bottom:24px; flex-shrink:0; }
+  .num { font-size:10px; font-weight:700; letter-spacing:3px; text-transform:uppercase; color:var(--gold); background:var(--gold-bg); padding:4px 10px; border-radius:3px; }
+  .ttl { font-family:'DM Serif Display',serif; font-size:28px; color:var(--dark); letter-spacing:-0.5px; }
+  .ttl em { font-style:italic; color:var(--gold); }
+
+  /* NAV */
+  .nav {
+    position:fixed; bottom:24px; left:50%; transform:translateX(-50%);
+    display:flex; align-items:center; gap:14px;
+    background:rgba(255,255,255,0.94); backdrop-filter:blur(8px);
+    border:1px solid rgba(0,0,0,0.1); padding:9px 20px;
+    border-radius:40px; box-shadow:0 4px 16px rgba(0,0,0,0.14); z-index:999;
+  }
+  .nav button { background:none; border:none; cursor:pointer; color:var(--medium); font-size:15px; width:26px; height:26px; display:flex; align-items:center; justify-content:center; border-radius:50%; transition:background .2s; }
+  .nav button:hover { background:var(--bg); }
+  .ctr { font-size:11px; font-weight:700; color:var(--muted); letter-spacing:1.5px; min-width:44px; text-align:center; }
+  .dots { display:flex; gap:5px; }
+  .dot { width:6px; height:6px; border-radius:50%; background:#CCC; cursor:pointer; transition:all .3s; }
+  .dot.on { background:var(--gold); width:18px; border-radius:3px; }
+
+  /* S1 PORTADA */
+  .s1 .body { align-items:center; justify-content:center; text-align:center; padding:40px 60px; }
+  .pills { display:flex; align-items:center; gap:14px; margin-bottom:28px; }
+  .pill { font-size:10px; font-weight:700; letter-spacing:3px; text-transform:uppercase; color:var(--gold); background:var(--gold-bg); border:1px solid rgba(184,134,11,0.25); padding:6px 18px; border-radius:3px; }
+  .px { font-size:15px; color:var(--border); }
+  .s1 h1 { font-family:'DM Serif Display',serif; font-size:56px; line-height:1.05; color:var(--dark); letter-spacing:-2px; margin-bottom:12px; }
+  .s1 h1 em { font-style:italic; color:var(--gold); }
+  .sub { font-size:15px; font-weight:300; color:var(--muted); margin-bottom:40px; }
+  .stats-row { display:flex; border:1px solid var(--border); border-radius:6px; overflow:hidden; }
+  .sbox { padding:16px 34px; text-align:center; border-right:1px solid var(--border); }
+  .sbox:last-child { border-right:none; }
+  .sn { font-family:'DM Serif Display',serif; font-size:28px; color:var(--dark); display:block; line-height:1; margin-bottom:3px; }
+  .sl { font-size:10px; font-weight:600; letter-spacing:1.5px; text-transform:uppercase; color:var(--muted); display:block; }
+
+  /* PROPUESTA */
+  .pgrid { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; flex:1; }
+  .pc { border:1px solid var(--border); border-radius:6px; overflow:hidden; display:flex; flex-direction:column; }
+  .pchead { padding:16px 18px 12px; background:var(--bg); border-bottom:1px solid var(--border); }
+  .pcnum { font-family:'DM Serif Display',serif; font-size:38px; color:var(--border); line-height:1; margin-bottom:2px; }
+  .pctipo { font-size:10px; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:var(--gold); margin-bottom:4px; }
+  .pch { font-family:'DM Serif Display',serif; font-size:19px; color:var(--dark); line-height:1.2; }
+  .pcbody { padding:14px 18px; flex:1; display:flex; flex-direction:column; justify-content:space-between; }
+  .pcp { font-size:12px; font-weight:300; color:var(--muted); line-height:1.6; }
+  .chip { display:inline-block; margin-top:12px; font-size:11px; font-weight:700; color:var(--white); background:var(--gold); padding:5px 13px; border-radius:3px; }
+
+  /* PONENCIA */
+  .pongrid { display:grid; grid-template-columns:185px 1fr; gap:28px; flex:1; align-items:start; }
+  .ponlat { display:flex; flex-direction:column; gap:12px; }
+  .tbox { background:var(--gold-bg); border:1px solid rgba(184,134,11,0.2); border-radius:6px; padding:16px; text-align:center; }
+  .tbox .tn { font-family:'DM Serif Display',serif; font-size:40px; color:var(--gold); line-height:1; display:block; }
+  .tbox .tu { font-size:10px; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:var(--muted); display:block; }
+  .pondes { font-size:12px; font-weight:300; color:var(--muted); line-height:1.6; }
+  .esc { display:flex; flex-direction:column; gap:8px; }
+  .ei { display:flex; gap:10px; padding:13px 14px; background:var(--bg); border-radius:6px; border:1px solid var(--border); align-items:flex-start; }
+  .ei.gold { background:var(--gold-bg); border-color:rgba(184,134,11,0.25); }
+  .en { font-family:'DM Serif Display',serif; font-size:18px; color:var(--gold); line-height:1; min-width:18px; flex-shrink:0; }
+  .eb { flex:1; }
+  .etit { font-size:13px; font-weight:600; color:var(--dark); margin-bottom:4px; line-height:1.3; }
+  .etags { display:flex; flex-wrap:wrap; gap:4px; }
+  .etag { font-size:10px; font-weight:500; padding:2px 7px; border-radius:3px; background:rgba(0,0,0,0.05); color:var(--muted); }
+  .emin { font-size:11px; font-weight:700; color:var(--gold); background:var(--gold-bg); padding:3px 8px; border-radius:3px; white-space:nowrap; flex-shrink:0; }
+
+  /* TALLER */
+  .tgrid { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; flex:1; }
+  .tc { border:1px solid var(--border); border-radius:6px; overflow:hidden; display:flex; flex-direction:column; }
+  .tchead { padding:12px 14px; background:var(--dark); display:flex; align-items:center; gap:9px; }
+  .tbadge { width:26px; height:26px; border-radius:50%; background:var(--gold); display:flex; align-items:center; justify-content:center; font-family:'DM Serif Display',serif; font-size:13px; color:var(--dark); flex-shrink:0; }
+  .tcttl { font-size:10px; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:var(--white); }
+  .tcbody { padding:14px; flex:1; display:flex; flex-direction:column; }
+  .therr { font-family:'DM Serif Display',serif; font-size:17px; color:var(--dark); margin-bottom:10px; }
+  .tproc { display:flex; flex-direction:column; gap:7px; margin-bottom:10px; flex:1; }
+  .tprow { display:flex; gap:7px; align-items:flex-start; }
+  .tpdot { width:5px; height:5px; border-radius:50%; background:var(--gold); margin-top:5px; flex-shrink:0; }
+  .tptxt { font-size:11px; color:var(--medium); line-height:1.5; }
+  .entbox { background:var(--bg); border-radius:4px; padding:9px 11px; border-top:2px solid var(--gold); }
+  .entlbl { font-size:9px; font-weight:700; letter-spacing:1.5px; text-transform:uppercase; color:var(--gold); margin-bottom:2px; }
+  .enttxt { font-size:11px; color:var(--muted); line-height:1.4; }
+  .tfooter { margin-top:10px; padding:11px 14px; background:var(--gold-bg); border:1px solid rgba(184,134,11,0.2); border-radius:6px; font-size:12px; color:var(--medium); flex-shrink:0; }
+  .tfooter strong { color:var(--dark); }
+
+  /* TIMING */
+  .ttable { width:100%; border-collapse:collapse; flex:1; }
+  .ttable th { font-size:10px; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:var(--muted); padding:8px 12px; text-align:left; border-bottom:1px solid var(--border); background:var(--bg); }
+  .ttable td { padding:12px 12px; border-bottom:1px solid var(--border); vertical-align:middle; }
+  .ttable tr:hover td { background:var(--bg); }
+  .hora { font-family:'DM Serif Display',serif; font-size:20px; color:var(--gold); width:85px; }
+  .blq { font-size:10px; font-weight:700; letter-spacing:1.5px; text-transform:uppercase; color:var(--muted); width:120px; white-space:nowrap; }
+  .ttit { font-size:14px; font-weight:600; color:var(--dark); margin-bottom:2px; }
+  .tdesc { font-size:11px; font-weight:300; color:var(--muted); }
+  .dur { display:inline-block; font-size:11px; font-weight:700; color:var(--white); background:var(--medium); padding:4px 11px; border-radius:3px; white-space:nowrap; }
+  .dur.g { background:var(--gold); }
+  .ttable tr.total td { background:var(--gold-bg) !important; border-top:2px solid var(--gold); }
+
+  /* LOGÍSTICA */
+  .lgrid { display:grid; grid-template-columns:repeat(2,1fr); gap:12px; flex:1; }
+  .lcard { background:var(--bg); border:1px solid var(--border); border-radius:6px; padding:18px; }
+  .lhead { display:flex; align-items:center; gap:9px; margin-bottom:12px; }
+  .licon { font-size:18px; }
+  .lttl { font-size:11px; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:var(--medium); }
+  .llist { list-style:none; display:flex; flex-direction:column; gap:6px; }
+  .llist li { font-size:12px; color:var(--muted); display:flex; gap:7px; align-items:flex-start; line-height:1.4; }
+  .llist li::before { content:'·'; color:var(--gold); font-weight:700; flex-shrink:0; }
+
+  /* RETOS */
+  .rgrid { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; flex:1; }
+  .rc { background:var(--bg); border:1px solid var(--border); border-radius:6px; padding:16px; border-top:3px solid var(--border); }
+  .rc.a{border-top-color:var(--gold);} .rc.b{border-top-color:var(--red);} .rc.c{border-top-color:var(--blue);}
+  .rc.d{border-top-color:var(--purple);} .rc.e{border-top-color:var(--green);} .rc.f{border-top-color:var(--orange);}
+  .ri { font-size:20px; margin-bottom:7px; display:block; }
+  .rt { font-size:11px; font-weight:700; letter-spacing:1px; text-transform:uppercase; color:var(--medium); margin-bottom:5px; }
+  .rd { font-size:12px; color:var(--muted); line-height:1.5; }
+  .rstat { margin-top:8px; font-family:'DM Serif Display',serif; font-size:22px; color:var(--dark); }
+
+  /* CIERRE */
+  .scierre .body { align-items:center; justify-content:center; text-align:center; }
+  .claimlbl { font-size:10px; font-weight:700; letter-spacing:3px; text-transform:uppercase; color:var(--muted); margin-bottom:18px; display:block; }
+  .claimbox { max-width:640px; padding:34px 48px; border:2px solid var(--border); border-radius:8px; margin-bottom:36px; background:var(--bg); }
+  .claimtxt { font-family:'DM Serif Display',serif; font-size:32px; color:var(--dark); line-height:1.25; letter-spacing:-0.5px; }
+  .claimtxt em { font-style:italic; color:var(--gold); }
+  .cstats { display:flex; border:1px solid var(--border); border-radius:6px; overflow:hidden; margin-bottom:28px; }
+  .cs { padding:14px 38px; border-right:1px solid var(--border); }
+  .cs:last-child { border-right:none; }
+  .csn { font-family:'DM Serif Display',serif; font-size:30px; color:var(--gold); display:block; line-height:1; }
+  .csl { font-size:10px; font-weight:600; letter-spacing:1.5px; text-transform:uppercase; color:var(--muted); display:block; margin-top:3px; }
+  .firma { font-size:12px; color:var(--muted); font-weight:300; }
+  .firma strong { color:var(--dark); font-weight:700; }
+</style>
+</head>
+<body>
+<div class="wrapper">
+
+  <!-- 1 PORTADA -->
+  <div class="slide s1 active" data-s="1">
+    <div class="top-bar"></div>
+    <div class="body">
+      <div class="pills">
+        <span class="pill">Néstor Guerra</span>
+        <span class="px">×</span>
+        <span class="pill">ADIME</span>
+      </div>
+      <h1>IA aplicada al<br><em>sector eléctrico</em></h1>
+      <p class="sub">Workshop estratégico · Fabricantes y distribuidores de material eléctrico</p>
+      <div class="stats-row">
+        <div class="sbox"><span class="sn">3 Jun</span><span class="sl">Fecha</span></div>
+        <div class="sbox"><span class="sn">300</span><span class="sl">Asistentes</span></div>
+        <div class="sbox"><span class="sn">2h30</span><span class="sl">Duración</span></div>
+        <div class="sbox"><span class="sn">Madrid</span><span class="sl">2026</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2 PROPUESTA -->
+  <div class="slide" data-s="2">
+    <div class="top-bar"></div>
+    <div class="body">
+      <div class="hd"><span class="num">01</span><h2 class="ttl">Nuestra <em>propuesta</em> para el 3 de junio</h2></div>
+      <div class="pgrid">
+        <div class="pc">
+          <div class="pchead"><div class="pcnum">1</div><div class="pctipo">Ponencia</div><div class="pch">IA aplicada al sector eléctrico</div></div>
+          <div class="pcbody"><p class="pcp">Tendencias globales, herramientas reales y casos de uso específicos para el sector. Con datos del propio sector para el efecto wow. Los asistentes sabrán qué es posible hoy con IA en su negocio.</p><span class="chip">45 minutos</span></div>
+        </div>
+        <div class="pc">
+          <div class="pchead"><div class="pcnum">2</div><div class="pctipo">Taller práctico</div><div class="pch">3 Dinámicas con herramientas IA reales</div></div>
+          <div class="pcbody"><p class="pcp">Mesas de 10 personas, fabricantes y distribuidores mezclados. Trabajan con NotebookLM, modelos razonadores y Gemini para resolver un reto real con entregables tangibles.</p><span class="chip">90 minutos</span></div>
+        </div>
+        <div class="pc">
+          <div class="pchead"><div class="pcnum">3</div><div class="pctipo">Cierre</div><div class="pch">Puesta en común y presentaciones</div></div>
+          <div class="pcbody"><p class="pcp">Cada mesa expone su idea y plan de acción. Alta energía, aprendizaje cruzado. Los asistentes se llevan a casa un entregable real y 3 herramientas que usan al día siguiente.</p><span class="chip">15 minutos</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3 PONENCIA -->
+  <div class="slide" data-s="3">
+    <div class="top-bar"></div>
+    <div class="body">
+      <div class="hd"><span class="num">02</span><h2 class="ttl">Escaleta de la <em>ponencia</em></h2></div>
+      <div class="pongrid">
+        <div class="ponlat">
+          <div class="tbox"><span class="tn">45</span><span class="tu">minutos</span></div>
+          <p class="pondes">Diseñada para impactar desde los primeros 60 segundos. Cada bloque conecta con los retos reales del sector eléctrico.</p>
+        </div>
+        <div class="esc">
+          <div class="ei gold">
+            <span class="en">1</span>
+            <div class="eb">
+              <div class="etit">Bienvenidos al Mundo Emergente: ¿cómo funciona la industria de la IA?</div>
+              <div class="etags"><span class="etag">El mapa del ecosistema</span><span class="etag">Los players</span><span class="etag">Por qué ahora</span></div>
+            </div>
+            <div class="emin">8 min</div>
+          </div>
+          <div class="ei">
+            <span class="en">2</span>
+            <div class="eb">
+              <div class="etit">Revolución silenciosa: La IA Generativa en el mundo</div>
+              <div class="etags">
+                <span class="etag">Voz: ElevenLabs V3 · HeyGen · EVI3 · Maya de Sesame</span>
+                <span class="etag">LLMs: GPT5.2 · Claude Opus · Gemini3 · Grok4.1 · o3/o4</span>
+                <span class="etag">Visión: o3 · Gafas Meta Ray-Ban</span>
+                <span class="etag">Creatividad: Suno V5 · Midjourney V7 · nanoBanana Pro</span>
+                <span class="etag">Vídeo: Veo3 · Sora2 · Gen4</span>
+              </div>
+            </div>
+            <div class="emin">30 min</div>
+          </div>
+          <div class="ei">
+            <span class="en">3</span>
+            <div class="eb">
+              <div class="etit">Mirando hacia el Futuro: AGI y el Proyecto Stargate</div>
+              <div class="etags"><span class="etag">¿Qué es la AGI?</span><span class="etag">Stargate</span><span class="etag">Implicaciones para el sector eléctrico</span></div>
+            </div>
+            <div class="emin">7 min</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4 TALLER -->
+  <div class="slide" data-s="4">
+    <div class="top-bar"></div>
+    <div class="body">
+      <div class="hd"><span class="num">03</span><h2 class="ttl">Dinámicas del <em>taller</em> · 90 minutos</h2></div>
+      <div class="tgrid">
+        <div class="tc">
+          <div class="tchead"><div class="tbadge">1</div><div class="tcttl">ENTENDER</div></div>
+          <div class="tcbody">
+            <div class="therr">NotebookLM</div>
+            <div class="tproc">
+              <div class="tprow"><div class="tpdot"></div><div class="tptxt"><strong>10 min explicación:</strong> qué es NotebookLM, investigación profunda con IA precargada con datos del sector.</div></div>
+              <div class="tprow"><div class="tpdot"></div><div class="tptxt"><strong>20 min trabajo:</strong> cada mesa investiga su reto, cruza fuentes y llega a la definición precisa del problema real.</div></div>
+            </div>
+            <div class="entbox"><div class="entlbl">Entregable</div><div class="enttxt">Definición precisa del reto con toda la información relevante organizada.</div></div>
+          </div>
+        </div>
+        <div class="tc">
+          <div class="tchead"><div class="tbadge">2</div><div class="tcttl">CREAR</div></div>
+          <div class="tcbody">
+            <div class="therr">GPT5.2 · Claude Opus</div>
+            <div class="tproc">
+              <div class="tprow"><div class="tpdot"></div><div class="tptxt"><strong>10 min explicación:</strong> modelos de razonamiento avanzado y cómo construir un prompt potente.</div></div>
+              <div class="tprow"><div class="tpdot"></div><div class="tptxt"><strong>20 min trabajo:</strong> el razonador genera 7–14 ideas. La mesa evalúa, selecciona y construye el plan de implementación.</div></div>
+            </div>
+            <div class="entbox"><div class="entlbl">Entregable</div><div class="enttxt">Una idea seleccionada + plan de implementación con hitos concretos para los próximos meses.</div></div>
+          </div>
+        </div>
+        <div class="tc">
+          <div class="tchead"><div class="tbadge">3</div><div class="tcttl">COMUNICAR</div></div>
+          <div class="tcbody">
+            <div class="therr">Gemini · Google Slides</div>
+            <div class="tproc">
+              <div class="tprow"><div class="tpdot"></div><div class="tptxt"><strong>10 min explicación:</strong> cómo Gemini genera una presentación ejecutiva completa desde texto estructurado.</div></div>
+              <div class="tprow"><div class="tpdot"></div><div class="tptxt"><strong>20 min trabajo:</strong> vuelcan reto + idea + plan. Gemini genera +10 slides listas para defender ante dirección.</div></div>
+            </div>
+            <div class="entbox"><div class="entlbl">Entregable</div><div class="enttxt">Presentación ejecutiva completa de +10 slides, lista para presentar a dirección.</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="tfooter">💡 <strong>Mensaje clave:</strong> "Lo que vuestro equipo acaba de hacer en 90 minutos puede convertirse en vuestra forma de trabajar cada semana."</div>
+    </div>
+  </div>
+
+  <!-- 5 TIMING -->
+  <div class="slide" data-s="5">
+    <div class="top-bar"></div>
+    <div class="body">
+      <div class="hd"><span class="num">04</span><h2 class="ttl">Agenda del <em>día</em> · Timing exacto</h2></div>
+      <table class="ttable">
+        <thead>
+          <tr><th>Hora</th><th>Bloque</th><th>Contenido</th><th>Duración</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="hora">T+00</td><td class="blq">Ponencia</td>
+            <td><div class="ttit">IA aplicada al sector eléctrico</div><div class="tdesc">Tendencias globales · Herramientas reales · AGI y Stargate</div></td>
+            <td><span class="dur g">45 min</span></td>
+          </tr>
+          <tr>
+            <td class="hora">T+45</td><td class="blq">Taller · D1</td>
+            <td><div class="ttit">ENTENDER con NotebookLM</div><div class="tdesc">Investigación profunda del reto · Entregable: definición del problema</div></td>
+            <td><span class="dur">30 min</span></td>
+          </tr>
+          <tr>
+            <td class="hora">T+75</td><td class="blq">Taller · D2</td>
+            <td><div class="ttit">CREAR con razonadores IA</div><div class="tdesc">7–14 ideas generadas · Evaluación · Selección · Plan de implementación</div></td>
+            <td><span class="dur">30 min</span></td>
+          </tr>
+          <tr>
+            <td class="hora">T+105</td><td class="blq">Taller · D3</td>
+            <td><div class="ttit">COMUNICAR con Gemini en Google Slides</div><div class="tdesc">Presentación ejecutiva de +10 slides generada en tiempo real por cada mesa</div></td>
+            <td><span class="dur">30 min</span></td>
+          </tr>
+          <tr>
+            <td class="hora">T+135</td><td class="blq">Cierre</td>
+            <td><div class="ttit">Puesta en común y presentaciones</div><div class="tdesc">Cada mesa expone su idea · Votación · Cierre de Néstor</div></td>
+            <td><span class="dur">15 min</span></td>
+          </tr>
+          <tr class="total">
+            <td class="hora">T+150</td><td class="blq" style="color:var(--gold)">Total</td>
+            <td><div class="ttit">Fin del evento</div></td>
+            <td><span class="dur g">2h 30min</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- 6 LOGÍSTICA -->
+  <div class="slide" data-s="6">
+    <div class="top-bar"></div>
+    <div class="body">
+      <div class="hd"><span class="num">05</span><h2 class="ttl">Logística y <em>requisitos</em></h2></div>
+      <div class="lgrid">
+        <div class="lcard">
+          <div class="lhead"><span class="licon">💻</span><span class="lttl">Tecnología</span></div>
+          <ul class="llist">
+            <li>Un dispositivo por mesa (tablet o portátil)</li>
+            <li>WiFi estable para 30+ dispositivos simultáneos</li>
+            <li>NotebookLM pre-cargado con informes del sector</li>
+            <li>Acceso a GPT, Claude Opus y Gemini en cada mesa</li>
+            <li>Pantalla y proyector para el ponente</li>
+          </ul>
+        </div>
+        <div class="lcard">
+          <div class="lhead"><span class="licon">🪑</span><span class="lttl">Espacio y formato</span></div>
+          <ul class="llist">
+            <li>Mesas redondas de 10 personas</li>
+            <li>Fabricantes y distribuidores mezclados por mesa</li>
+            <li>Espacio para circular entre mesas durante el taller</li>
+            <li>Sistema de megafonía para el cierre y presentaciones</li>
+          </ul>
+        </div>
+        <div class="lcard">
+          <div class="lhead"><span class="licon">📋</span><span class="lttl">Preparación previa</span></div>
+          <ul class="llist">
+            <li>Reunión de alineamiento con ADIME (feb–mar)</li>
+            <li>Identificación y asignación de retos por mesa</li>
+            <li>Carga de documentación en NotebookLM</li>
+            <li>Guía de dinámicas para facilitadores de mesa</li>
+          </ul>
+        </div>
+        <div class="lcard">
+          <div class="lhead"><span class="licon">👥</span><span class="lttl">Equipo</span></div>
+          <ul class="llist">
+            <li><strong style="color:var(--dark)">Ponente principal:</strong> Néstor Guerra</li>
+            <li><strong style="color:var(--dark)">Coordinación logística:</strong> Laura Garay</li>
+            <li><strong style="color:var(--dark)">Dinamización de mesas:</strong> Equipo de Eventalista</li>
+            <li><strong style="color:var(--dark)">Soporte técnico in situ:</strong> Equipo de Eventalista</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 7 RETOS -->
+  <div class="slide" data-s="7">
+    <div class="top-bar"></div>
+    <div class="body">
+      <div class="hd"><span class="num">06</span><h2 class="ttl">El sector enfrenta retos <em>críticos</em></h2></div>
+      <div class="rgrid">
+        <div class="rc a"><span class="ri">⚡</span><div class="rt">Concentración brutal</div><div class="rd">Solo 18 empresas controlan el 62% del mercado. Los medianos están en modo supervivencia.</div><div class="rstat">5.711 M€</div></div>
+        <div class="rc b"><span class="ri">🧠</span><div class="rt">Crisis de salud mental</div><div class="rd">Bajas por salud mental que duran el doble. Absentismo en máximos históricos del 6,6%.</div><div class="rstat">+88%</div></div>
+        <div class="rc c"><span class="ri">💻</span><div class="rt">Digitalización estancada</div><div class="rd">E-commerce anclado al 3,5% en 2025. Saben lo que hay que hacer pero no dan el paso.</div><div class="rstat">3,5%</div></div>
+        <div class="rc d"><span class="ri">📦</span><div class="rt">Gestión de stock ineficiente</div><div class="rd">Desconexión total entre planificación del fabricante y demanda real del distribuidor.</div><div class="rstat">Pain #1</div></div>
+        <div class="rc e"><span class="ri">📊</span><div class="rt">Brecha de profesionalización</div><div class="rd">Líderes: 54.217€ EBITDA/persona. No profesionalizadas: 3.698€. Una diferencia de 15×.</div><div class="rstat">15×</div></div>
+        <div class="rc f"><span class="ri">🎯</span><div class="rt">ADIME en transformación</div><div class="rd">Nueva estrategia 2026: anticipar, conectar y fortalecer. El evento es su escaparate.</div><div class="rstat">VIII Ed.</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 8 CIERRE -->
+  <div class="slide scierre" data-s="8">
+    <div class="top-bar"></div>
+    <div class="body">
+      <span class="claimlbl">Claim del evento ADIME 2026</span>
+      <div class="claimbox">
+        <div class="claimtxt">"Digitalizar para conectar.<br><em>Conectar para fortalecer."</em></div>
+      </div>
+      <div class="cstats">
+        <div class="cs"><span class="csn">300</span><span class="csl">Asistentes</span></div>
+        <div class="cs"><span class="csn">2h30</span><span class="csl">Duración</span></div>
+        <div class="cs"><span class="csn">3 Jun</span><span class="csl">2026 · Madrid</span></div>
+      </div>
+      <p class="firma">Propuesta elaborada por <strong>Néstor Guerra</strong> · nestor@ncompany.es · +34 656 441 453</p>
+    </div>
+  </div>
+
+</div>
+
+<!-- NAV -->
+<div class="nav">
+  <button onclick="go(-1)">←</button>
+  <div class="dots" id="dots"></div>
+  <span class="ctr" id="ctr">1 / 8</span>
+  <button onclick="go(1)">→</button>
+</div>
+
+<script>
+  let cur = 1;
+  const total = 8;
+  const dotsEl = document.getElementById('dots');
+  const ctrEl = document.getElementById('ctr');
+
+  for (let i = 1; i <= total; i++) {
+    const d = document.createElement('div');
+    d.className = 'dot' + (i === 1 ? ' on' : '');
+    d.onclick = () => goTo(i);
+    dotsEl.appendChild(d);
+  }
+
+  function goTo(n) {
+    document.querySelector('[data-s="' + cur + '"]').classList.remove('active');
+    dotsEl.children[cur - 1].classList.remove('on');
+    cur = Math.max(1, Math.min(total, n));
+    document.querySelector('[data-s="' + cur + '"]').classList.add('active');
+    dotsEl.children[cur - 1].classList.add('on');
+    ctrEl.textContent = cur + ' / ' + total;
+  }
+
+  function go(d) { goTo(cur + d); }
+
+  document.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight' || e.key === ' ') go(1);
+    if (e.key === 'ArrowLeft') go(-1);
+  });
+</script>
+</body>
+</html>
